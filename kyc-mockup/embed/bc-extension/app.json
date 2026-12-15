@@ -1,0 +1,14 @@
+{
+  "id": "6f3c2a7e-4b1d-4f7a-9c55-2a9e0d1b7c41",
+  "name": "AdySphere KYC Embed",
+  "publisher": "AdySphere",
+  "version": "0.1.0.0",
+  "brief": "Embeds the AdySphere KYC mockup inside Business Central.",
+  "description": "Hosts the AdySphere KYC web app in a control add-in and adds KYC actions to the Customer Card.",
+  "platform": "1.0.0.0",
+  "application": "24.0.0.0",
+  "runtime": "13.0",
+  "idRanges": [{ "from": 50100, "to": 50149 }],
+  "features": ["NoImplicitWith", "TranslationFile"],
+  "target": "Cloud"
+}

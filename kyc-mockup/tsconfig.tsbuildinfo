@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/data.ts","./src/main.tsx","./src/store.tsx","./src/vite-env.d.ts","./src/components/CopilotPane.tsx","./src/components/NewCaseWizard.tsx","./src/components/Shell.tsx","./src/components/ui.tsx","./src/pages/Alerts.tsx","./src/pages/CaseCard.tsx","./src/pages/CaseList.tsx","./src/pages/RoleCenter.tsx"],"version":"5.9.3"}

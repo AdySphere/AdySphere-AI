@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Local test harness that behaves like a BC / Power Apps host.
+     Run `npm run dev` then open this file, or point SRC at your hosted URL. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>KYC embed – host test</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", sans-serif; display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
+    header { background: #1f2a37; color: #fff; padding: 8px 12px; display: flex; gap: 8px; align-items: center; }
+    header input, header button { font: inherit; padding: 4px 8px; }
+    iframe { border: 0; width: 100%; height: 100%; }
+    pre { margin: 0; max-height: 120px; overflow: auto; background: #f3f2f1; padding: 8px 12px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Host page (simulated BC)</strong>
+    <input id="caseNo" value="KYC-000122" />
+    <button onclick="send('openCase', { no: caseNo.value })">Open case</button>
+    <button onclick="send('navigate', { page: 'alerts' })">Go to alerts</button>
+    <button onclick="send('reset', {})">Reset demo</button>
+  </header>
+  <iframe id="kyc" title="AdySphere KYC"></iframe>
+  <pre id="log">Events from the KYC app appear here…</pre>
+  <script>
+    const SRC = new URLSearchParams(location.search).get("src") || "http://localhost:8080/";
+    const frame = document.getElementById("kyc");
+    frame.src = SRC + (SRC.includes("?") ? "&" : "?") + "embed=1";
+    function send(type, payload) { frame.contentWindow.postMessage({ target: "adysphere-kyc", type, payload }, "*"); }
+    window.addEventListener("message", (e) => {
+      if (e.data?.source !== "adysphere-kyc") return;
+      log.textContent = new Date().toLocaleTimeString() + "  " + e.data.type + "  " + JSON.stringify(e.data.payload) + "\n" + log.textContent;
+    });
+  </script>
+</body>
+</html>

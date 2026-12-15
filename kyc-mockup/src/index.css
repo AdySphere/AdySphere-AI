@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    font-size: 14px;
+  }
+}
+
+@layer components {
+  .bc-input {
+    @apply w-full rounded-sm border border-[#8a8886] bg-white px-2 py-[3px] text-[13px] text-ink outline-none focus:border-brand focus:ring-1 focus:ring-brand;
+  }
+  .bc-grid th {
+    @apply sticky top-0 z-[1] whitespace-nowrap border-b border-line bg-white px-3 py-2 text-left text-[12px] font-semibold text-ink-soft;
+  }
+  .bc-grid td {
+    @apply whitespace-nowrap border-b border-[#f3f2f1] px-3 py-[7px] text-[13px];
+  }
+  .bc-grid tbody tr:hover td {
+    @apply bg-[#f5f9fd];
+  }
+  .bc-link {
+    @apply font-semibold text-brand hover:underline;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+.animate-in {
+  animation: slide-in 0.18s ease-out;
+}
