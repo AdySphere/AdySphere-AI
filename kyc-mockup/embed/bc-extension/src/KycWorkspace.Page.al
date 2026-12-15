@@ -35,8 +35,8 @@ page 50100 "ADY KYC Workspace"
     }
 
     var
-        // Replace with your Lovable / MVP demo URL (must allow being framed).
-        KycAppUrlLbl: Label 'https://your-kyc-demo.example.com/', Locked = true;
+        // Live MVP demo on Vercel. Swap for your Lovable URL if you move hosts (must allow being framed).
+        KycAppUrlLbl: Label 'https://adysphere-kyc-mockup.vercel.app/', Locked = true;
         StatusChangedMsg: Label 'KYC case %1 is now %2.', Comment = '%1 = case no., %2 = status';
         CaseCreatedMsg: Label 'KYC case %1 created for %2.', Comment = '%1 = case no., %2 = customer';
         StartHash: Text;

@@ -13,6 +13,8 @@ web client and Power Platform model-driven apps:
 - **AI Assist** side panel that summarises a case and recommends next steps (mocked locally, no API key needed)
 - Approve, reject, request-info and send-for-approval actions, each writing to the audit trail
 
+**Live demo:** https://adysphere-kyc-mockup.vercel.app (embedded mode: https://adysphere-kyc-mockup.vercel.app/?embed=1)
+
 All data is mock data, kept in `localStorage`. The ↺ button in the top bar resets it.
 
 ## Stack (Lovable-compatible)
@@ -81,7 +83,7 @@ The host → app messages are `{ target: "adysphere-kyc", type, payload }`:
 - a **KYC Workspace** action is added to the Customer Card
 
 Before you deploy it:
-1. Set `KycAppUrlLbl` in `KycWorkspace.Page.al` to your hosted URL.
+1. `KycAppUrlLbl` in `KycWorkspace.Page.al` points at the Vercel demo. Change it if you host somewhere else.
 2. Check `application`/`runtime` in `app.json` against your BC version.
 3. Publish from VS Code with the AL Language extension.
 
